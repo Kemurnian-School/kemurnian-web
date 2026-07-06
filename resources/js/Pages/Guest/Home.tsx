@@ -129,7 +129,7 @@ export default function Home({ hero, kurikulum, latestNews, enrollment }: HomePr
                     </h2>
                     <div className="flex gap-2">
                         <a
-                            href="https://linktr.ee/sekolahkemurnian"
+                            href="/contacts"
                             className={socialMediaStyles}
                         >
                             Whatsapp
