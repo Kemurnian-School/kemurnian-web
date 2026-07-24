@@ -50,6 +50,7 @@ class ContactLinksController extends Controller
         $clickStats = $contactLinks->map(function ($link) {
             return [
                 'name' => $link->name,
+                'school_group' => $link->school_group,
                 'total_clicks' => $link->hourlyClicks->sum('clicks'),
             ];
         })->sortByDesc('total_clicks')->values();
