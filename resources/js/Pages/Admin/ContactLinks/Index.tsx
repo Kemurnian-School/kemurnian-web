@@ -13,6 +13,7 @@ interface ItemContactLink {
 
 interface ClickStat {
     name: string;
+    school_group: string;
     total_clicks: number;
 }
 
@@ -63,11 +64,16 @@ export default function ContactLinksIndex({
                     <p className="text-gray-500">No click data yet.</p>
                 ) : (
                     <div className="space-y-2">
-                        {stats.map((stat) => (
-                            <div key={stat.name} className="flex items-center gap-3">
-                                <span className="w-48 text-sm text-gray-700 truncate shrink-0" title={stat.name}>
-                                    {stat.name}
-                                </span>
+                        {stats.map((stat, i) => (
+                            <div key={i} className="flex items-center gap-3">
+                                <div className="w-48 shrink-0">
+                                    <div className="text-sm text-gray-700 truncate" title={stat.name}>
+                                        {stat.name}
+                                    </div>
+                                    <div className="text-xs text-gray-400 truncate">
+                                        {stat.school_group}
+                                    </div>
+                                </div>
                                 <div className="flex-1 bg-gray-200 rounded-full h-6 overflow-hidden">
                                     <div
                                         className="bg-blue-600 h-full rounded-full transition-all"
