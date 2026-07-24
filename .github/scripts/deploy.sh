@@ -99,7 +99,7 @@ if [ -f "$CURRENT_LINK/public/.htaccess" ]; then
   cp "$CURRENT_LINK/public/.htaccess" "$PUBLIC_HTML/.htaccess"
 fi
 
-curl -s -m 10 "https://sekolahkemurnian.sch.id/.opcache-reset.php?token=${OPCACHE_TOKEN}" || true
+curl -s -m 10 -X POST -H "X-Opcache-Token: ${OPCACHE_TOKEN}" "https://sekolahkemurnian.sch.id/.opcache-reset.php" || true
 
 # Cleanup old releases (keep max 10)
 echo "Cleaning up old releases (keeping latest 10)"
