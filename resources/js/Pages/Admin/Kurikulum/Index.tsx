@@ -8,6 +8,7 @@ interface Kurikulum {
     title: string
     body: string
     preview?: string | null
+    order: number
     created_at: string
 }
 

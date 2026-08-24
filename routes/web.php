@@ -49,6 +49,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
     Route::get('/kurikulum/edit/{id}', [KurikulumController::class, 'edit'])->name('kurikulum.edit');
     Route::put('/kurikulum/{id}', [KurikulumController::class, 'update'])->name('kurikulum.update');
     Route::delete('/kurikulum/{id}', [KurikulumController::class, 'destroy'])->name('kurikulum.destroy');
+    Route::post('/kurikulum/reorder', [KurikulumController::class, 'reorder'])->name('kurikulum.reorder');
 
     // News
     Route::get('/news', [NewsController::class, 'index'])->name('news');
