@@ -71,4 +71,18 @@ class KurikulumController extends Controller
         Kurikulum::findOrFail($id)->delete();
         return back()->with('success', 'Kurikulum deleted successfully');
     }
+
+    public function reorder(Request $request)
+    {
+        $validated = $request->validate([
+            'order' => ['required', 'array'],
+            'order.*' => ['integer', 'distinct', 'exists:kurikulums,id'],
+        ]);
+
+        foreach ($validated['order'] as $index => $id) {
+            Kurikulum::where('id', $id)->update(['order' => $index + 1]);
+        }
+
+        return back()->with('success', 'Kurikulum order saved.');
+    }
 }
